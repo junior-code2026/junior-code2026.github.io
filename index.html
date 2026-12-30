@@ -1,6 +1,7 @@
 <h1>Mes tâches</h1>
 <input id="tache" placeholder="Nouvelle tâche">
 <button onclick="ajouter()">Ajouter</button>
+<p id="compteur"></p>
 <ul id="liste"></ul>
 <script>
 let taches = JSON.parse(localStorage.getItem('taches')) || [];
@@ -16,6 +17,7 @@ function ajouter() {
 
 function afficher() {
   liste.textContent = '';
+  compteur.textContent = taches.length + ' tâche(s) à faire';
   for (let t of taches) {
     let ligne = document.createElement('li');
     ligne.textContent = t;
@@ -62,3 +64,4 @@ function afficher() {
     font-size: 20px;
   }
 </style>
+
