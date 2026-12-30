@@ -3,6 +3,7 @@
 <button onclick="ajouter()">Ajouter</button>
 <p id="compteur"></p>
 <ul id="liste"></ul>
+<button style="background: #dc2626" onclick="toutEffacer()">Tout effacer</button>
 <script>
 let taches = JSON.parse(localStorage.getItem('taches')) || [];
 afficher();
@@ -29,6 +30,13 @@ function afficher() {
     liste.appendChild(ligne);
   }
 }
+function toutEffacer() {
+  if (confirm('Effacer toutes les tâches ?')) {
+    taches = [];
+    localStorage.setItem('taches', JSON.stringify(taches));
+    afficher();
+  }
+  }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -64,5 +72,6 @@ function afficher() {
     font-size: 20px;
   }
 </style>
+
 
 
