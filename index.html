@@ -18,7 +18,13 @@ function ajouter() {
 
 function afficher() {
   liste.textContent = '';
-  compteur.textContent = taches.length + ' tâche(s) à faire';
+  if (taches.length === 0) {
+  compteur.textContent = 'Bravo, tout est fait ! 🎉';
+} else if (taches.length === 1) {
+  compteur.textContent = '1 tâche à faire';
+} else {
+  compteur.textContent = taches.length + ' tâches à faire';
+  }
   for (let t of taches) {
     let ligne = document.createElement('li');
     ligne.textContent = t;
@@ -72,6 +78,7 @@ function toutEffacer() {
     font-size: 20px;
   }
 </style>
+
 
 
 
