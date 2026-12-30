@@ -1,0 +1,21 @@
+meta name="viewport" content="width=device-width, initial-scale=1">
+<h1>Table de multiplication</h1>
+<input id="nombre" type="number" placeholder="Un nombre">
+<button onclick="afficherTable()">Voir</button>
+<div id="resultat"></div>
+<p><a href="index.html">Retour à mes tâches</a></p>
+<script>
+function afficherTable() {
+  resultat.textContent = '';
+  let n = Number(nombre.value);
+  for (let i = 1; i <= 10; i++) {
+    let ligne = document.createElement('p');
+    ligne.textContent = n + ' x ' + i + ' = ' + n * i;
+    resultat.appendChild(ligne);
+  }
+}
+</script>
+
+<style>
+  body { text-align: center; font-family: sans-serif; font-size: 18px; }
+</style>
