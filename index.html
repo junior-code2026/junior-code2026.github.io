@@ -1,5 +1,5 @@
 <h1>Mes tâches</h1>
-<input id="tache" placeholder="Nouvelle tâche">
+<input id="tache" placeholder="Nouvelle tâche" onkeydown="if (event.key === 'Enter') ajouter()">
 <button onclick="ajouter()">Ajouter</button>
 <p id="compteur"></p>
 <ul id="liste"></ul>
@@ -64,4 +64,5 @@ function afficher() {
     font-size: 20px;
   }
 </style>
+
 
