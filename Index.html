@@ -1,0 +1,66 @@
+h1>Mes tâches</h1>
+<input id="tache" placeholde<r="Nouvelle tâche">
+<button onclick="ajouter()">Ajouter</button>
+<p id="compteur"></p>
+<ul id="liste"></ul>
+<script>
+let taches = JSON.parse(localSt<orage.getItem('taches')) || [];
+afficher();
+
+function ajouter() {
+  if (tache.value.trim() === '') return;
+  taches.push(tache.value.trim());
+  localStorage.setItem('taches', JSON.stringify(taches));
+  tache.value = '';
+  afficher();
+}
+
+function afficher() {
+ liste.textContent = '';
+  compteur.textContent = taches.length + ' tâche(s) à faire';
+  for (let t of taches) {
+    let ligne = document.createElement('li');
+    ligne.textContent = t;
+    ligne.onclick = function () {
+      taches.splice(taches.indexOf(t), 1);
+      localStorage.setItem('taches', JSON.stringify(taches));
+      afficher();
+    };
+    liste.appendChild(ligne);
+  }
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    background: #f0f4f8;
+    font-family: sans-serif;
+    text-align: center;
+  }
+  h1 { color: #1d4ed8; }
+  input {
+    padding: 14px;
+    margin: 8px;
+    font-size: 18px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+  }
+  button {
+    background: #16a34a;
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+  ul { padding: 0; }
+  li {
+    list-style: none;
+    background: white;
+    margin: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px #00000022;
+    font-size: 20px;
+  }
+</style>
